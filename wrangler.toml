@@ -1,0 +1,28 @@
+name = "cf-img-hub"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# 前端静态资源（Workers Static Assets，免构建直接分发）
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# 非敏感配置直接写入 wrangler（按需求固定）
+[vars]
+S3_BUCKET = "s3-cf-picture-hub"
+S3_ENDPOINT = "https://t3.storage.dev"
+S3_REGION = "auto"
+
+# D1 数据库绑定（database_id 由用户提供）
+[[d1_databases]]
+binding = "DB"
+database_name = "cf-picture-hub"
+database_id = "91da4f8c-d7d9-45fd-aaf6-bd389c1ca2e7"
+
+# 敏感信息一律走 Secret，绝不写入本文件：
+#   S3_ACCESS_KEY_ID      S3 访问密钥 ID
+#   S3_SECRET_ACCESS_KEY  S3 访问密钥
+#   ADMIN_PASSWORD        管理员密码
+#   GUEST_PASSWORD        访客密码
+# 在 Cloudflare Dashboard → Workers → 本项目 → Settings → Variables and Secrets 中添加，
+# 或本地执行：npx wrangler secret put <NAME>
